@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plats de Dedel 🍽️</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --terra: #C4623A;
+    --terra-light: #F5E8E0;
+    --terra-dark: #8B3E22;
+    --sage: #6B8F71;
+    --sage-light: #E8F0E9;
+    --cream: #FAF7F2;
+    --cream-dark: #EEE8DF;
+    --ink: #2C2416;
+    --ink-mid: #5C5244;
+    --ink-soft: #9E9285;
+    --gold: #D4A853;
+    --gold-light: #FBF2DC;
+    --red-soft: #E07070;
+    --red-bg: #FDF0EF;
+    --green-soft: #5A9A6B;
+    --green-bg: #EEF7F0;
+    --orange-soft: #D4894A;
+    --orange-bg: #FDF4EC;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 2px 16px rgba(44,36,22,0.08);
+    --shadow-hover: 0 6px 28px rgba(44,36,22,0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 1.5rem 1.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: var(--terra-dark);
+    opacity: 0.25;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 30%;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.12;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .header-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .header-subtitle {
+    font-size: 0.8rem;
+    color: rgba(250,247,242,0.55);
+    margin-top: 2px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .header-emoji { font-size: 1.8rem; }
+  .season-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(250,247,242,0.1);
+    border: 1px solid rgba(250,247,242,0.2);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 0.75rem;
+    color: rgba(250,247,242,0.8);
+    position: relative;
+    z-index: 1;
+    margin-top: 1rem;
+  }
+  .season-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.85); }
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  main {
+    padding: 1.2rem 1rem 3rem;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* ─── SECTION TITLES ─── */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--terra-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  /* ─── STATS STRIP ─── */
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+  .stat-card {
+    background: #fff;
+    border-radius: var(--radius-sm);
+    padding: 0.9rem 0.75rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    animation: fadeUp 0.4s ease both;
+  }
+  .stat-card:nth-child(2) { animation-delay: 0.05s; }
+  .stat-card:nth-child(3) { animation-delay: 0.1s; }
+  .stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--terra);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  /* ─── SUGGESTION DU SOIR ─── */
+  .suggestion-box {
+    background: linear-gradient(135deg, var(--terra) 0%, var(--terra-dark) 100%);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.25rem 1rem;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+    animation: fadeUp 0.4s ease 0.15s both;
+    position: relative;
+    overflow: hidden;
+  }
+  .suggestion-box::before {
+    content: '✦';
+    position: absolute;
+    top: -10px; right: 16px;
+    font-size: 5rem;
+    opacity: 0.07;
+    pointer-events: none;
+  }
+  .suggestion-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.75;
+    margin-bottom: 6px;
+  }
+  .suggestion-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .suggestion-meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .suggestion-pill {
+    background: rgba(255,255,255,0.18);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 0.72rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .suggestion-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .suggestion-btn:hover { background: rgba(255,255,255,0.28); }
+  .suggestion-btn:active { transform: scale(0.97); }
+
+  /* ─── FILTERS ─── */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.4s ease 0.2s both;
+  }
+  .filter-chip {
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1.5px solid var(--cream-dark);
+    background: #fff;
+    color: var(--ink-mid);
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .filter-chip:hover { border-color: var(--terra); color: var(--terra); }
+  .filter-chip.active {
+    background: var(--terra);
+    border-color: var(--terra);
+    color: #fff;
+  }
+  .filter-chip.season-chip.active { background: var(--sage); border-color: var(--sage); }
+
+  /* ─── SEARCH ─── */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.4s ease 0.22s both;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 10px 36px 10px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--cream-dark);
+    background: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-wrap input:focus { border-color: var(--terra); }
+  .search-wrap::after {
+    content: '🔍';
+    position: absolute;
+    right: 12px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.85rem;
+    pointer-events: none;
+  }
+
+  /* ─── PLATS GRID ─── */
+  .plats-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: fadeUp 0.4s ease 0.25s both;
+  }
+
+  .plat-card {
+    background: #fff;
+    border-radius: var(--radius-sm);
+    padding: 1rem 1rem 0.85rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: box-shadow 0.2s, transform 0.15s;
+    cursor: pointer;
+    border-left: 4px solid transparent;
+  }
+  .plat-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-1px);
+  }
+  .plat-card.nutri-green { border-left-color: var(--green-soft); }
+  .plat-card.nutri-orange { border-left-color: var(--orange-soft); }
+  .plat-card.nutri-red { border-left-color: var(--red-soft); }
+
+  .nutri-badge {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .nutri-badge.green { background: var(--green-bg); color: var(--green-soft); }
+  .nutri-badge.orange { background: var(--orange-bg); color: var(--orange-soft); }
+  .nutri-badge.red { background: var(--red-bg); color: var(--red-soft); }
+
+  .plat-info { flex: 1; min-width: 0; }
+  .plat-name {
+    font-weight: 500;
+    font-size: 0.88rem;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 3px;
+  }
+  .plat-meta {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .plat-tag {
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    background: var(--cream-dark);
+    border-radius: 6px;
+    padding: 2px 7px;
+  }
+
+  .plat-score-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .famille-score {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--terra);
+    line-height: 1;
+  }
+  .stars {
+    font-size: 0.6rem;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  /* ─── CHART SECTION ─── */
+  .chart-section {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 1.25rem 1rem 1rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.4s ease 0.3s both;
+  }
+  .chart-wrap { position: relative; width: 100%; height: 220px; margin-top: 1rem; }
+
+  /* ─── PODIUM SECTION ─── */
+  .podium-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.4s ease 0.35s both;
+  }
+  .podium-card {
+    background: #fff;
+    border-radius: var(--radius-sm);
+    padding: 0.9rem 0.6rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .podium-card.first { background: var(--gold-light); }
+  .podium-medal {
+    font-size: 1.3rem;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .podium-name {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .podium-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--terra);
+  }
+
+  /* ─── EMPTY STATE ─── */
+  .empty-state {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--ink-soft);
+  }
+  .empty-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+  .empty-text { font-size: 0.85rem; }
+
+  /* ─── MODAL ─── */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(44,36,22,0.55);
+    z-index: 100;
+    backdrop-filter: blur(2px);
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--cream);
+    border-radius: 20px 20px 0 0;
+    padding: 1.5rem 1.25rem 2rem;
+    width: 100%;
+    max-width: 480px;
+    animation: slideUp 0.3s ease;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(60px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .modal-handle {
+    width: 40px; height: 4px;
+    background: var(--cream-dark);
+    border-radius: 2px;
+    margin: 0 auto 1.25rem;
+  }
+  .modal-plat-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .modal-section-title {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    margin: 1rem 0 0.5rem;
+  }
+  .modal-meta-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .modal-pill {
+    background: var(--cream-dark);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    color: var(--ink-mid);
+  }
+  .scores-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .score-item {
+    background: #fff;
+    border-radius: 10px;
+    padding: 0.75rem;
+    text-align: center;
+  }
+  .score-item-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--terra);
+  }
+  .score-item-label {
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+  .modal-justif {
+    background: var(--sage-light);
+    border-radius: 10px;
+    padding: 0.85rem;
+    font-size: 0.8rem;
+    color: var(--ink-mid);
+    line-height: 1.5;
+  }
+  .modal-close {
+    width: 100%;
+    margin-top: 1.25rem;
+    padding: 11px;
+    background: var(--terra);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .modal-close:hover { background: var(--terra-dark); }
+
+  /* ─── LEGEND ─── */
+  .legend-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+  }
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ─── SORT ─── */
+  .sort-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0.75rem;
+  }
+  .sort-label { font-size: 0.72rem; color: var(--ink-soft); }
+  .sort-btn {
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--cream-dark);
+    background: #fff;
+    color: var(--ink-mid);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+  .sort-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    padding: 1rem;
+  }
+
+  /* ─── SCROLL TOP ─── */
+  .scroll-top {
+    position: fixed;
+    bottom: 20px; right: 16px;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--terra);
+    color: #fff;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(196,98,58,0.4);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s;
+    z-index: 50;
+  }
+  .scroll-top.visible { display: flex; }
+  .scroll-top:active { transform: scale(0.92); }
+
+  .section-spacer { margin-bottom: 1.5rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <div class="header-title">Plats de Dedel</div>
+      <div class="header-subtitle">Répertoire de cuisine — Famille Modot</div>
+    </div>
+    <div class="header-emoji">🍲</div>
+  </div>
+  <div class="season-badge">
+    <div class="season-dot"></div>
+    <span id="currentSeasonBadge">—</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stat-card">
+      <div class="stat-val" id="statTotal">20</div>
+      <div class="stat-label">Plats</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="statAvgFamille">—</div>
+      <div class="stat-label">Note moy.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="statBestSeason">—</div>
+      <div class="stat-label">De saison</div>
+    </div>
+  </div>
+
+  <!-- SUGGESTION DU SOIR -->
+  <div class="suggestion-box" id="suggestionBox">
+    <div class="suggestion-label">✦ Suggestion du soir</div>
+    <div class="suggestion-name" id="suggestionName">Chargement…</div>
+    <div class="suggestion-meta" id="suggestionMeta"></div>
+    <button class="suggestion-btn" onclick="newSuggestion()">↺ Autre idée</button>
+  </div>
+
+  <!-- PODIUM -->
+  <div class="section-title"><span class="icon">🏆</span> Top 3 famille</div>
+  <div class="podium-row" id="podiumRow"></div>
+
+  <!-- CHART -->
+  <div class="chart-section">
+    <div class="section-title" style="margin-bottom:0"><span class="icon">📊</span> Nutri vs Famille</div>
+    <div style="font-size:0.72rem;color:var(--ink-soft);margin-top:4px">Score nutritionnel ↔ note famille par plat</div>
+    <div class="chart-wrap">
+      <canvas id="scatterChart" role="img" aria-label="Scatter chart : score nutritionnel vs note famille pour chaque plat">Score nutritionnel en abscisse, note famille en ordonnée.</canvas>
+    </div>
+  </div>
+
+  <!-- LISTE PLATS -->
+  <div class="section-title"><span class="icon">🍽️</span> Tous les plats</div>
+
+  <!-- FILTERS -->
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="Rechercher un plat…" oninput="renderPlats()">
+  </div>
+
+  <div class="filter-bar" id="catFilters">
+    <button class="filter-chip active" data-cat="all" onclick="setFilter('cat','all')">Tous</button>
+    <button class="filter-chip" data-cat="Plat" onclick="setFilter('cat','Plat')">Plats</button>
+    <button class="filter-chip" data-cat="Snack" onclick="setFilter('cat','Snack')">Snacks</button>
+  </div>
+
+  <div class="filter-bar" id="seasonFilters">
+    <button class="filter-chip season-chip active" data-season="all" onclick="setFilter('season','all')">Toutes saisons</button>
+    <button class="filter-chip season-chip" data-season="current" onclick="setFilter('season','current')">De saison ✓</button>
+    <button class="filter-chip season-chip" data-season="Printemps / Eté" onclick="setFilter('season','Printemps / Eté')">Printemps/Été</button>
+    <button class="filter-chip season-chip" data-season="Automne / Hiver" onclick="setFilter('season','Automne / Hiver')">Automne/Hiver</button>
+  </div>
+
+  <div class="sort-row">
+    <span class="sort-label">Trier par :</span>
+    <button class="sort-btn" data-sort="famille" onclick="setSort('famille')">Note famille</button>
+    <button class="sort-btn" data-sort="nutri" onclick="setSort('nutri')">Nutrition</button>
+    <button class="sort-btn" data-sort="nom" onclick="setSort('nom')">A–Z</button>
+  </div>
+
+  <div class="legend-row">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--green-soft)"></div>Nutri ≥ 8</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--orange-soft)"></div>Nutri 5–7</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--red-soft)"></div>Nutri ≤ 4</div>
+  </div>
+
+  <div class="plats-grid" id="platsGrid"></div>
+
+</main>
+
+<!-- MODAL DÉTAIL -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+  <div class="modal" id="modalContent">
+    <div class="modal-handle"></div>
+    <div class="modal-plat-name" id="modalName">—</div>
+    <div class="modal-meta-row" id="modalMeta"></div>
+    <div class="modal-section-title">Scores</div>
+    <div class="scores-grid" id="modalScores"></div>
+    <div class="modal-section-title">Analyse nutritionnelle</div>
+    <div class="modal-justif" id="modalJustif">—</div>
+    <button class="modal-close" onclick="closeModal()">Fermer</button>
+  </div>
+</div>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<footer>Famille Modot · Mis à jour mai 2025</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────────
+const PLATS = [
+  {id:'001',nom:'Blanquette de poireaux',cat:'Plat',saison:'Automne / Hiver',nutri:7,justif:'Légumes, peu de graisses'},
+  {id:'002',nom:'Soupe de légumes',cat:'Plat',saison:'Automne / Hiver',nutri:9,justif:'Excellente — fibres, vitamines, faible en calories'},
+  {id:'003',nom:'Pâtes bolognaise',cat:'Plat',saison:'Toutes saisons',nutri:6,justif:'Protéines correctes, glucides élevés'},
+  {id:'004',nom:'Quiche courgettes',cat:'Plat',saison:'Toutes saisons',nutri:6,justif:'Légumes + œufs, pâte grasse'},
+  {id:'005',nom:'Quiche lorraine',cat:'Plat',saison:'Toutes saisons',nutri:4,justif:'Riche en graisses saturées, lardons'},
+  {id:'006',nom:'Quiche tomates - mozza',cat:'Plat',saison:'Printemps / Eté',nutri:5,justif:'Fromage gras, légumes positifs'},
+  {id:'007',nom:'Pizza maison',cat:'Snack',saison:'Toutes saisons',nutri:5,justif:'Maison = meilleur que industriel, reste calorique'},
+  {id:'008',nom:'Pâtes tagliatelles crème',cat:'Plat',saison:'Toutes saisons',nutri:4,justif:'Crème + glucides, pauvre en fibres'},
+  {id:'009',nom:'Pâtes brocolis bacon',cat:'Plat',saison:'Toutes saisons',nutri:6,justif:'Brocolis = atout, bacon = bémol'},
+  {id:'010',nom:'Pâtes tomates ricotta',cat:'Plat',saison:'Toutes saisons',nutri:6,justif:'Ricotta plus légère que crème'},
+  {id:'011',nom:'Raviolis ricotta épinards',cat:'Plat',saison:'Toutes saisons',nutri:7,justif:'Épinards + ricotta = bon équilibre'},
+  {id:'012',nom:'Taboulé maison',cat:'Plat',saison:'Printemps / Eté',nutri:8,justif:'Semoule complète, légumes frais, fait maison'},
+  {id:'013',nom:'Légumes farcis',cat:'Plat',saison:'Toutes saisons',nutri:7,justif:'Dépend farce, légumes = très positif'},
+  {id:'014',nom:'Poulet curry courgettes / Riz',cat:'Plat',saison:'Toutes saisons',nutri:7,justif:'Protéines maigres, légumes, épices'},
+  {id:'015',nom:'Salade japonaise',cat:'Plat',saison:'Printemps / Eté',nutri:8,justif:'Légère, crudités, peu calorique'},
+  {id:'016',nom:'Salade de pâtes feta',cat:'Plat',saison:'Printemps / Eté',nutri:6,justif:'Feta salée, pâtes — correct'},
+  {id:'017',nom:'Salade de riz thon',cat:'Plat',saison:'Printemps / Eté',nutri:7,justif:'Riz + thon = protéines et bonnes graisses'},
+  {id:'018',nom:'Frites poisson pané',cat:'Plat',saison:'Toutes saisons',nutri:3,justif:'Frit + pané, pauvre en légumes et fibres'},
+  {id:'019',nom:'Cheeseburger maison',cat:'Snack',saison:'Toutes saisons',nutri:4,justif:'Maison = atout, mais gras, fromage, pain blanc'},
+  {id:'020',nom:'Hachis parmentier',cat:'Plat',saison:'Automne / Hiver',nutri:6,justif:'Viande + purée, plat complet selon préparation'},
+];
+
+const PREFS = {
+  '001':{delphine:5,guillaume:3,leo:3,famille:3.7},
+  '002':{delphine:4,guillaume:3,leo:4,famille:3.7},
+  '003':{delphine:4,guillaume:4,leo:4,famille:4.0},
+  '004':{delphine:4,guillaume:4,leo:2,famille:3.3},
+  '005':{guillaume:4,leo:3,famille:3.5},
+  '006':{guillaume:4,leo:3,famille:3.5},
+  '007':{guillaume:4.5,leo:5,famille:4.8},
+  '008':{guillaume:4,leo:5,famille:4.5},
+  '009':{guillaume:4,leo:5,famille:4.5},
+  '010':{guillaume:3.5,leo:3,famille:3.3},
+  '011':{guillaume:4,leo:3,famille:3.5},
+  '012':{guillaume:3,famille:3.0},
+  '013':{guillaume:3.5,famille:3.5},
+  '014':{guillaume:4.5,leo:3,famille:3.8},
+  '015':{guillaume:4.5,leo:3,famille:3.8},
+  '016':{guillaume:4.5,leo:3,famille:3.8},
+  '017':{guillaume:4.5,leo:5,famille:4.8},
+  '018':{guillaume:4,leo:5,ugo:5,famille:4.7},
+  '019':{guillaume:4.5,leo:5,famille:4.8},
+  '020':{guillaume:3.5,leo:3,famille:3.3},
+};
+
+// ─── STATE ──────────────────────────────────────────────────────────────────
+let filterCat = 'all';
+let filterSeason = 'all';
+let sortMode = 'famille';
+let suggestionIdx = 0;
+let scatterChart = null;
+
+// ─── SEASON DETECTION ───────────────────────────────────────────────────────
+function getCurrentSeason() {
+  const m = new Date().getMonth() + 1;
+  if (m >= 3 && m <= 8) return 'Printemps / Eté';
+  return 'Automne / Hiver';
+}
+
+function platMatchesSeason(saison, currentSeason) {
+  return saison === 'Toutes saisons' || saison === currentSeason;
+}
+
+// ─── NUTRI HELPERS ──────────────────────────────────────────────────────────
+function nutriClass(n) {
+  if (n >= 8) return 'green';
+  if (n >= 5) return 'orange';
+  return 'red';
+}
+function nutriBorderClass(n) {
+  if (n >= 8) return 'nutri-green';
+  if (n >= 5) return 'nutri-orange';
+  return 'nutri-red';
+}
+
+// ─── STARS ──────────────────────────────────────────────────────────────────
+function starsStr(score) {
+  const full = Math.round(score);
+  return '★'.repeat(full) + '☆'.repeat(5 - full);
+}
+
+// ─── INIT ───────────────────────────────────────────────────────────────────
+function init() {
+  const season = getCurrentSeason();
+  const seasonLabel = season === 'Printemps / Eté' ? '🌸 Printemps / Été' : '🍂 Automne / Hiver';
+  document.getElementById('currentSeasonBadge').textContent = 'En ce moment : ' + seasonLabel;
+
+  // Stats
+  const avg = PLATS.reduce((s, p) => s + (PREFS[p.id]?.famille || 0), 0) / PLATS.length;
+  document.getElementById('statAvgFamille').textContent = avg.toFixed(1);
+  const inSeason = PLATS.filter(p => platMatchesSeason(p.saison, season)).length;
+  document.getElementById('statBestSeason').textContent = inSeason;
+
+  renderPodium();
+  renderSuggestion();
+  renderPlats();
+  renderChart();
+  setSort('famille');
+
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('scrollTop');
+    if (window.scrollY > 280) btn.classList.add('visible');
+    else btn.classList.remove('visible');
+  });
+}
+
+// ─── PODIUM ─────────────────────────────────────────────────────────────────
+function renderPodium() {
+  const sorted = [...PLATS].sort((a, b) => (PREFS[b.id]?.famille || 0) - (PREFS[a.id]?.famille || 0));
+  const top3 = sorted.slice(0, 3);
+  const medals = ['🥇','🥈','🥉'];
+  const el = document.getElementById('podiumRow');
+  el.innerHTML = top3.map((p, i) => `
+    <div class="podium-card ${i === 0 ? 'first' : ''}">
+      <span class="podium-medal">${medals[i]}</span>
+      <div class="podium-name">${p.nom}</div>
+      <div class="podium-score">${(PREFS[p.id]?.famille || 0).toFixed(1)}/5</div>
+    </div>
+  `).join('');
+}
+
+// ─── SUGGESTION ─────────────────────────────────────────────────────────────
+function getSuggestions() {
+  const season = getCurrentSeason();
+  return [...PLATS]
+    .filter(p => platMatchesSeason(p.saison, season))
+    .sort((a, b) => (PREFS[b.id]?.famille || 0) - (PREFS[a.id]?.famille || 0));
+}
+
+function renderSuggestion() {
+  const pool = getSuggestions();
+  const p = pool[suggestionIdx % pool.length];
+  const pref = PREFS[p.id] || {};
+  document.getElementById('suggestionName').textContent = p.nom;
+  document.getElementById('suggestionMeta').innerHTML = `
+    <span class="suggestion-pill">⭐ ${(pref.famille || 0).toFixed(1)}/5 famille</span>
+    <span class="suggestion-pill">🥦 Nutri ${p.nutri}/10</span>
+    <span class="suggestion-pill">${p.saison === 'Toutes saisons' ? '📅 Toutes saisons' : '🌿 De saison'}</span>
+  `;
+}
+
+function newSuggestion() {
+  suggestionIdx = (suggestionIdx + 1) % getSuggestions().length;
+  renderSuggestion();
+}
+
+// ─── FILTERS ────────────────────────────────────────────────────────────────
+function setFilter(type, val) {
+  if (type === 'cat') {
+    filterCat = val;
+    document.querySelectorAll('#catFilters .filter-chip').forEach(b => {
+      b.classList.toggle('active', b.dataset.cat === val);
+    });
+  } else {
+    filterSeason = val;
+    document.querySelectorAll('#seasonFilters .filter-chip').forEach(b => {
+      b.classList.toggle('active', b.dataset.season === val);
+    });
+  }
+  renderPlats();
+}
+
+function setSort(mode) {
+  sortMode = mode;
+  document.querySelectorAll('.sort-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.sort === mode);
+  });
+  renderPlats();
+}
+
+// ─── RENDER PLATS ────────────────────────────────────────────────────────────
+function renderPlats() {
+  const search = document.getElementById('searchInput').value.toLowerCase().trim();
+  const season = getCurrentSeason();
+
+  let list = PLATS.filter(p => {
+    if (filterCat !== 'all' && p.cat !== filterCat) return false;
+    if (filterSeason === 'current' && !platMatchesSeason(p.saison, season)) return false;
+    else if (filterSeason !== 'all' && filterSeason !== 'current' && p.saison !== filterSeason) return false;
+    if (search && !p.nom.toLowerCase().includes(search)) return false;
+    return true;
+  });
+
+  list.sort((a, b) => {
+    if (sortMode === 'famille') return (PREFS[b.id]?.famille || 0) - (PREFS[a.id]?.famille || 0);
+    if (sortMode === 'nutri') return b.nutri - a.nutri;
+    return a.nom.localeCompare(b.nom);
+  });
+
+  const grid = document.getElementById('platsGrid');
+
+  if (list.length === 0) {
+    grid.innerHTML = `<div class="empty-state"><div class="empty-icon">🔍</div><div class="empty-text">Aucun plat trouvé</div></div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(p => {
+    const pref = PREFS[p.id] || {};
+    const nc = nutriClass(p.nutri);
+    const bc = nutriBorderClass(p.nutri);
+    const famille = (pref.famille || 0).toFixed(1);
+    const saison = p.saison === 'Toutes saisons' ? '📅' : (p.saison.includes('Eté') ? '☀️' : '🍂');
+    const inSeasonNow = platMatchesSeason(p.saison, season);
+    return `
+      <div class="plat-card ${bc}" onclick="openModal('${p.id}')">
+        <div class="nutri-badge ${nc}">${p.nutri}</div>
+        <div class="plat-info">
+          <div class="plat-name">${p.nom}</div>
+          <div class="plat-meta">
+            <span class="plat-tag">${p.cat}</span>
+            <span class="plat-tag">${saison} ${p.saison === 'Toutes saisons' ? 'Toutes' : (p.saison.includes('Eté') ? 'Été' : 'Hiver')}</span>
+            ${inSeasonNow ? '<span class="plat-tag" style="background:var(--sage-light);color:var(--sage)">De saison ✓</span>' : ''}
+          </div>
+        </div>
+        <div class="plat-score-wrap">
+          <div class="famille-score">${famille}</div>
+          <div class="stars">${starsStr(pref.famille || 0)}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ─── MODAL ───────────────────────────────────────────────────────────────────
+function openModal(id) {
+  const p = PLATS.find(x => x.id === id);
+  const pref = PREFS[id] || {};
+  if (!p) return;
+
+  document.getElementById('modalName').textContent = p.nom;
+
+  const nc = nutriClass(p.nutri);
+  const ncColor = nc === 'green' ? 'var(--green-soft)' : nc === 'orange' ? 'var(--orange-soft)' : 'var(--red-soft)';
+  document.getElementById('modalMeta').innerHTML = `
+    <span class="modal-pill">${p.cat}</span>
+    <span class="modal-pill">${p.saison}</span>
+    <span class="modal-pill" style="background:${nc === 'green' ? 'var(--green-bg)' : nc === 'orange' ? 'var(--orange-bg)' : 'var(--red-bg)'}; color:${ncColor}">Nutri ${p.nutri}/10</span>
+  `;
+
+  const scores = [
+    ['Note famille', (pref.famille || '—') + (pref.famille ? '/5' : '')],
+    ['Delphine', pref.delphine != null ? pref.delphine + '/5' : '—'],
+    ['Guillaume', pref.guillaume != null ? pref.guillaume + '/5' : '—'],
+    ['Léo', pref.leo != null ? pref.leo + '/5' : '—'],
+  ];
+  document.getElementById('modalScores').innerHTML = scores.map(([lbl, val]) => `
+    <div class="score-item">
+      <div class="score-item-val">${val}</div>
+      <div class="score-item-label">${lbl}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('modalJustif').textContent = p.justif;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modalBackdrop')) {
+    document.getElementById('modalBackdrop').classList.remove('open');
+  }
+}
+
+// ─── SCATTER CHART ───────────────────────────────────────────────────────────
+function renderChart() {
+  const ctx = document.getElementById('scatterChart').getContext('2d');
+
+  const data = PLATS.map(p => ({
+    x: p.nutri,
+    y: PREFS[p.id]?.famille || 0,
+    label: p.nom,
+  }));
+
+  const colorMap = data.map(d => {
+    if (d.x >= 8) return '#5A9A6B';
+    if (d.x >= 5) return '#D4894A';
+    return '#E07070';
+  });
+
+  if (scatterChart) scatterChart.destroy();
+
+  scatterChart = new Chart(ctx, {
+    type: 'scatter',
+    data: {
+      datasets: [{
+        label: 'Plats',
+        data: data,
+        backgroundColor: colorMap,
+        borderColor: colorMap,
+        pointRadius: 7,
+        pointHoverRadius: 10,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => {
+              const d = ctx.raw;
+              return `${d.label} — Nutri: ${d.x} | Famille: ${d.y.toFixed(1)}`;
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          title: { display: true, text: 'Score nutritionnel /10', color: '#9E9285', font: { size: 11 } },
+          min: 1, max: 10,
+          grid: { color: 'rgba(158,146,133,0.1)' },
+          ticks: { color: '#9E9285', font: { size: 10 }, stepSize: 1 }
+        },
+        y: {
+          title: { display: true, text: 'Note famille /5', color: '#9E9285', font: { size: 11 } },
+          min: 2, max: 5.2,
+          grid: { color: 'rgba(158,146,133,0.1)' },
+          ticks: { color: '#9E9285', font: { size: 10 } }
+        }
+      }
+    }
+  });
+}
+
+// ─── START ───────────────────────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>
